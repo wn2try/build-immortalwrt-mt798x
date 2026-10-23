@@ -9,8 +9,8 @@ on:
         default: openwrt
         required: true
       openwrtver:
-        description: Version Number (snapshot/25.12.5)
-        default: 25.12.5
+        description: Version Number (snapshot/25.12.6)
+        default: 25.12.6
         required: true
       model:
         description: Device Model (x60-new-ubi/x30e-pro-ubi)
@@ -60,9 +60,9 @@ jobs:
       run: |
         cd vanilla/release
 
-        imowrtver=$(jq ".version_number" profiles.json | tr -d '"')
+        imowrtver=$(jq ".version_number" *profiles.json | tr -d '"')
         echo "IMOWRT_VER=$imowrtver" | tee -a $GITHUB_ENV
-        vercode=$(jq ".version_code" profiles.json | tr -d '"')
+        vercode=$(jq ".version_code" *profiles.json | tr -d '"')
         echo "VER_CODE=$vercode" | tee -a $GITHUB_ENV
 
         kernelver=$(grep "kernel" *.manifest | cut -d' ' -f3)
